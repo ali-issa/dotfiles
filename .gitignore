@@ -3,6 +3,7 @@
 
 # Tracked top-level files
 !.gitignore
+!README.md
 !starship.toml
 
 # Tracked config directories
