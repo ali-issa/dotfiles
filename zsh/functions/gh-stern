@@ -1,0 +1,5 @@
+# gh-stern: run gh as 0xstern
+local token
+token=$(command gh auth token --hostname github.com --user 0xstern 2>/dev/null)
+[[ -n $token ]] || { print -u2 "gh-stern: no 0xstern token found. Run: gh auth login"; return 1 }
+GH_TOKEN=$token command gh "$@"

@@ -1,0 +1,9 @@
+# Order matters:
+#   completions on fpath -> compinit -> fzf-tab -> widget-wrapping plugins
+#   (syntax-highlighting must come before history-substring-search)
+zsh-users/zsh-completions path:src kind:fpath
+$ZDOTDIR/plugins/compinit.zsh
+Aloxaf/fzf-tab
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-history-substring-search

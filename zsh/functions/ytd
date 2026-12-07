@@ -1,0 +1,3 @@
+# ytd <url>: download video+audio with yt-dlp
+(( $# )) || { print -u2 "Usage: ytd <URL>"; return 1 }
+yt-dlp "$1" -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"

@@ -1,0 +1,3 @@
+# mkcd <dir>: create a directory and cd into it
+(( $# )) || { print -u2 "Usage: mkcd <dirname>"; return 1 }
+mkdir -p -- "$1" && cd -- "$1"

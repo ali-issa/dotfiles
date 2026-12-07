@@ -1,0 +1,11 @@
+[tools]
+java = "corretto-25.0.3"
+node = "24"
+ruby = "3.2.8"
+
+[settings]
+sops.age_key_file = "~/.config/mise/age.txt"
+
+[env]
+# API keys + aider/ollama settings (sops/age-encrypted, edit with `secrets-edit`)
+_.file = { path = "~/.config/mise/secrets.env.json", redact = true }

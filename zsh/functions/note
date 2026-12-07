@@ -1,0 +1,9 @@
+# note: create and open a new timestamped markdown note in nvim
+local notes_dir=~/notes
+mkdir -p $notes_dir || { print -u2 "Error: Could not create directory: $notes_dir"; return 1 }
+local filename=$notes_dir/$(date +%Y-%m-%d_%H%M%S).md
+local header=$(date "+# %A, %B %d, %Y at %H:%M:%S")
+command nvim $filename \
+  -c "call setline(1, ['$header', '', ''])" \
+  -c 'normal! G' \
+  +startinsert

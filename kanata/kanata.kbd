@@ -1,0 +1,39 @@
+;; ~/.config/kanata/kanata.kbd
+;; Cross-platform keyboard config (macOS + Linux).
+;; Validate with: kanata --check --cfg ~/.config/kanata/kanata.kbd
+
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  caps  h  j  k  l  lmet
+)
+
+(defalias
+  ;; Tap (<150ms) = Escape, Hold (>180ms) or chord with any key = Left Control.
+  ;; tap-hold-press activates Ctrl immediately on any chord (e.g. Caps+Space)
+  ;; and won't misfire Esc if you hesitate/hold longer than 150ms.
+  escctl (tap-hold-press 150 180 esc lctl)
+
+  ;; Left Cmd keeps working normally for Cmd+C/V/Tab/etc., while also enabling
+  ;; the nav layer for h/j/k/l -> arrow keys.
+  lmet-nav (multi lmet (layer-while-held nav))
+
+  ;; Strip only lmet so:
+  ;;   Cmd + h/j/k/l        -> Left/Down/Up/Right
+  ;;   Ctrl + Cmd + j/k     -> Ctrl + Down/Up (replaces both Karabiner rules)
+  ;;   Shift + Cmd + h/j/k/l -> Shift + Arrows
+  nav-h (unmod (lmet) left)
+  nav-j (unmod (lmet) down)
+  nav-k (unmod (lmet) up)
+  nav-l (unmod (lmet) right)
+)
+
+(deflayer base
+  @escctl  h  j  k  l  @lmet-nav
+)
+
+(deflayer nav
+  _  @nav-h  @nav-j  @nav-k  @nav-l  _
+)

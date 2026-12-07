@@ -1,2 +1,21 @@
-# macOS specific files
+# Ignore everything in ~/.config by default (allowlist repo)
+/*
+
+# Tracked top-level files
+!.gitignore
+!starship.toml
+
+# Tracked config directories
+!git/
+!kanata/
+!mise/
+!nvim/
+!rex/
+!zsh/
+
+# Secrets & private keys (never commit — repo is public)
+mise/age.txt
+mise/secrets.env.json
+
+# OS noise
 .DS_Store

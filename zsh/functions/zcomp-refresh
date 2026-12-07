@@ -1,0 +1,10 @@
+# zcomp-refresh: regenerate cached completions for tools that emit them, then rebuild compdump
+local dir=$ZDOTDIR/completions
+(( $+commands[docker] ))  && docker completion zsh >| $dir/_docker
+(( $+commands[deno] ))    && deno completions zsh  >| $dir/_deno
+(( $+commands[rustup] ))  && rustup completions zsh >| $dir/_rustup
+(( $+commands[rustup] ))  && rustup completions zsh cargo >| $dir/_cargo
+(( $+commands[uv] ))      && uv generate-shell-completion zsh >| $dir/_uv
+(( $+commands[bun] ))     && SHELL=zsh bun completions $dir >/dev/null 2>&1
+rm -f "$XDG_CACHE_HOME"/zsh/zcompdump-*(N)
+print "Completions regenerated in $dir — open a new shell (or: exec zsh)."

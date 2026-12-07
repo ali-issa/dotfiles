@@ -1,0 +1,51 @@
+# stern-env staging|production: load stern env-scoped secrets from Keychain
+# (ported from fish conf.d/stern.fish; re-reads keychain on every call)
+local env=$1
+if [[ $env != staging && $env != production ]]; then
+  print -u2 "usage: stern-env staging|production"; return 1
+fi
+
+local sshkey
+if [[ -r ~/.ssh/stern_$env.pub ]]; then sshkey=~/.ssh/stern_$env.pub
+elif [[ -r ~/.ssh/stern.pub ]]; then sshkey=~/.ssh/stern.pub
+else
+  print -u2 "stern-env: no SSH public key found at ~/.ssh/stern_$env.pub or ~/.ssh/stern.pub"
+  print -u2 "  generate one with: ssh-keygen -t ed25519 -f ~/.ssh/stern_$env -C \"stern-$env\""
+  return 1
+fi
+
+local p="STERN_${(U)env}"
+
+# Shared vars
+export AWS_ACCESS_KEY_ID=$(_stern_kc STERN_HETZNER_S3_ACCESS_KEY)
+export AWS_SECRET_ACCESS_KEY=$(_stern_kc STERN_HETZNER_S3_SECRET_KEY)
+export CLOUDFLARE_API_TOKEN=$(_stern_kc STERN_CLOUDFLARE_API_TOKEN)
+export TF_VAR_cloudflare_api_token=$CLOUDFLARE_API_TOKEN
+export TF_VAR_cloudflare_account_id="0c0ea33fa28699c5e448f498a9967b71"
+export TF_VAR_cloudflare_zone_id="e59e6ac46df1129bdf6c26be45566d6f"
+
+# Per-env vars
+export STERN_ENV=$env
+export HCLOUD_TOKEN=$(_stern_kc ${p}_HCLOUD_TOKEN)
+export TAILSCALE_AUTH_KEY=$(_stern_kc ${p}_TAILSCALE_AUTH_KEY)
+export TAILSCALE_CLIENT_ID=$(_stern_kc ${p}_TAILSCALE_CLIENT_ID)
+export TAILSCALE_CLIENT_SECRET=$(_stern_kc ${p}_TAILSCALE_CLIENT_SECRET)
+export BWS_ACCESS_TOKEN=$(_stern_kc ${p}_BWS_ACCESS_TOKEN)
+export K3S_TOKEN=$(_stern_kc ${p}_K3S_TOKEN)
+
+# TF_VAR mirrors
+export TF_VAR_ssh_public_key="$(<$sshkey)"
+export TF_VAR_tailscale_auth_key=$TAILSCALE_AUTH_KEY
+export TF_VAR_hcloud_token=$HCLOUD_TOKEN
+export TF_VAR_k3s_token=$K3S_TOKEN
+
+local var; local -a missing
+for var in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY CLOUDFLARE_API_TOKEN HCLOUD_TOKEN \
+           TAILSCALE_AUTH_KEY TAILSCALE_CLIENT_ID TAILSCALE_CLIENT_SECRET BWS_ACCESS_TOKEN K3S_TOKEN; do
+  [[ -z ${(P)var} ]] && missing+=$var
+done
+if (( $#missing )); then
+  print -u2 "stern-env: warning: keychain lookup returned empty for $#missing var(s): ${(j:, :)missing}"
+  print -u2 "  add missing entries with \`security add-generic-password\` then re-run \`stern-env $env\`"
+fi
+print "stern env -> $env (ssh key: $sshkey)"

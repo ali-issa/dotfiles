@@ -1,0 +1,2 @@
+#compdef stern-env
+_values 'environment' staging production

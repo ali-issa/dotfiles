@@ -1,0 +1,9 @@
+# nvimvenv: run nvim with $VIRTUAL_ENV activated, then deactivate
+if [[ -f $VIRTUAL_ENV/bin/activate ]]; then
+  source "$VIRTUAL_ENV/bin/activate"
+  command nvim "$@"
+  local rc=$?
+  deactivate
+  return $rc
+fi
+command nvim "$@"

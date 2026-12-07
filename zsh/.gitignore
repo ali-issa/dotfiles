@@ -1,0 +1,6 @@
+.antidote/
+.zsh_plugins.zsh
+.zsh_sessions/
+.zcompdump*
+completions/
+conf.d/90-local.zsh

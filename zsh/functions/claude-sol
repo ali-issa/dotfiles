@@ -1,0 +1,45 @@
+# claude-sol: start or reuse the local Sol gateway and open Claude Code
+local model=gpt-6.1-sol
+local gateway=http://127.0.0.1:4000
+local config="$HOME/.config/litellm/sol-plus.yaml"
+local state_dir="$HOME/.local/state/litellm-sol"
+local gateway_key
+gateway_key=$(security find-generic-password -a "$USER" -s litellm-sol-gateway -w)
+[[ -n $gateway_key ]] || { print -u2 'Could not read litellm-sol-gateway from Keychain.'; return 1 }
+
+if ! lsof -nP -iTCP:4000 -sTCP:LISTEN -t >/dev/null 2>&1; then
+  [[ -r $config ]] || { print -u2 "Cannot read LiteLLM config $config"; return 1 }
+  mkdir -p -m 700 "$state_dir" || return 1
+  print 'Starting LiteLLM in the background…'
+  lockf -ks -t 0 "$state_dir/proxy.lock" \
+    env LITELLM_MASTER_KEY="$gateway_key" \
+    uv tool run --isolated --from 'litellm[proxy]==1.109.0rc1' litellm \
+    --config "$config" --host 127.0.0.1 --port 4000 \
+    </dev/null >>"$state_dir/proxy.log" 2>&1 &!
+fi
+
+local attempt
+for attempt in {1..60}; do
+  curl --noproxy '*' -fs --max-time 1 "$gateway/health/readiness" >/dev/null && break
+  if (( attempt == 60 )); then
+    print -u2 "LiteLLM did not become ready. Check $state_dir/proxy.log"
+    return 1
+  fi
+  sleep 1
+done
+
+if ! curl --noproxy '*' -fsS --max-time 5 "$gateway/v1/models" \
+    -H "x-litellm-api-key: Bearer $gateway_key" \
+    | jq -e --arg model "$model" 'any(.data[]?; .id == $model)' >/dev/null; then
+  print -u2 "The gateway on port 4000 rejected the saved key or did not list $model."
+  return 1
+fi
+
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
+  ANTHROPIC_BASE_URL="$gateway" \
+  ANTHROPIC_CUSTOM_HEADERS="x-litellm-api-key: Bearer $gateway_key" \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS=500000 \
+  ANTHROPIC_CUSTOM_MODEL_OPTION=gpt-6.1-sol \
+  ANTHROPIC_CUSTOM_MODEL_OPTION_SUPPORTED_CAPABILITIES=effort,xhigh_effort,max_effort,thinking,adaptive_thinking \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
+  claude --model "$model" "$@"
