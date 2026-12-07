@@ -37,7 +37,7 @@ local options = {
   sidescrolloff = 8,
   guifont = "monospace:h17", -- the font used in graphical neovim applications
   termbidi = true,
-  guicursor = "i:block-blinkon1",
+  guicursor = "n-v-c-sm:block,i-ci-ve:block-blinkwait700-blinkoff400-blinkon250",
   -- Replace tilde character with whitespace
   fillchars = {
     -- fold = "", -- Remove the default fold marker
