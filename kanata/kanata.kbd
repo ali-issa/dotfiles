@@ -7,7 +7,8 @@
 )
 
 (defsrc
-  caps  h  j  k  l  lmet
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  caps h    j    k    l    lmet fn
 )
 
 (defalias
@@ -20,6 +21,9 @@
   ;; the nav layer for h/j/k/l -> arrow keys.
   lmet-nav (multi lmet (layer-while-held nav))
 
+  ;; Hold Fn for standard F1-F12 while keeping Fn active (Globe, Fn+Backspace, etc.).
+  fn-layer (multi fn (layer-while-held fn))
+
   ;; Strip only lmet so:
   ;;   Cmd + h/j/k/l        -> Left/Down/Up/Right
   ;;   Ctrl + Cmd + j/k     -> Ctrl + Down/Up (replaces both Karabiner rules)
@@ -31,9 +35,16 @@
 )
 
 (deflayer base
-  @escctl  h  j  k  l  @lmet-nav
+  brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
+  @escctl h j    k    l    @lmet-nav @fn-layer
+)
+
+(deflayer fn
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  _    _    _    _    _    _    _
 )
 
 (deflayer nav
-  _  @nav-h  @nav-j  @nav-k  @nav-l  _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    @nav-h @nav-j @nav-k @nav-l _    _
 )
