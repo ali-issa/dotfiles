@@ -2,6 +2,8 @@
 local map = vim.keymap.set
 -- Silent keymap option
 local opts = { silent = true }
+-- Utils
+local utils = require("config.utils")
 
 --Remap space as leader key
 map("", "<Space>", "<Nop>", opts)
@@ -16,11 +18,20 @@ vim.g.mapleader = " "
 --   command_mode = "c",
 
 -- Normal --
--- Better window navigation
-map("n", "<C-h>", "<C-w>h", opts)
-map("n", "<C-j>", "<C-w>j", opts)
-map("n", "<C-k>", "<C-w>k", opts)
-map("n", "<C-l>", "<C-w>l", opts)
+-- Better window navigation (seamless with Rex panes when inside Rex)
+local function nav(win_dir, rex_dir)
+  return function()
+    local cur = vim.api.nvim_get_current_win()
+    vim.cmd("wincmd " .. win_dir)
+    if vim.api.nvim_get_current_win() == cur and vim.env.REX_BLOCK and not vim.env.TMUX then
+      vim.system({ "rex", "focus", rex_dir })
+    end
+  end
+end
+map("n", "<C-h>", nav("h", "left"), opts)
+map("n", "<C-j>", nav("j", "down"), opts)
+map("n", "<C-k>", nav("k", "up"), opts)
+map("n", "<C-l>", nav("l", "right"), opts)
 
 --Yank all
 map("n", "<leader>ya", "ggyG", opts)
@@ -68,8 +79,16 @@ map("x", "<A-k>", ":move '<-2<CR>gv-gv", opts)
 -- Surround
 map("x", "S-s", "<cmd>lua require('mini.surround').visual_add<CR>")
 
--- Collect all LSP errors
-map("n", "<leader>ce", "<cmd>lua vim.diagnostic.setqflist()<CR>", opts)
+-- Collect diagnostics to quickfix
+map("n", "<leader>ce", function()
+  utils.collect_diagnostics(vim.diagnostic.severity.ERROR)
+end, { silent = true, desc = "Collect errors" })
+map("n", "<leader>cw", function()
+  utils.collect_diagnostics(vim.diagnostic.severity.WARN)
+end, { silent = true, desc = "Collect warnings" })
+map("n", "<leader>ca", function()
+  utils.collect_diagnostics()
+end, { silent = true, desc = "Collect all diagnostics" })
 
 -- NvimTree
 map("n", "<leader>e", ":NvimTreeToggle<CR>", opts)
@@ -196,6 +215,9 @@ map(
   { desc = "Debugger run last" }
 )
 
+-- java jdk
+map("n", "<leader>ju", "<cmd>lua require('jdtls').update_project_config()<CR>")
+
 -- rustaceanvim
 map(
   "n",
@@ -268,6 +290,59 @@ map(
   "<cmd>FzfLua git_status<CR>",
   { silent = true, desc = "View git status" }
 )
+map(
+  "n",
+  "<leader>gd",
+  utils.open_git_dirty_files,
+  { silent = true, desc = "Open git dirty files" }
+)
+map(
+  "n",
+  "<leader>gw",
+  "<cmd>FzfLua git_worktrees<CR>",
+  { silent = true, desc = "Switch git worktree (⏎ cd · C-a add · C-x del)" }
+)
+
+-- CodeDiff (VSCode-style diff viewer; replaces diffview)
+map(
+  "n",
+  "<leader>gv",
+  "<cmd>CodeDiff<CR>",
+  { silent = true, desc = "Diff: changed files (working tree)" }
+)
+map(
+  "n",
+  "<leader>gf",
+  "<cmd>CodeDiff file HEAD<CR>",
+  { silent = true, desc = "Diff: current file vs HEAD" }
+)
+map(
+  "n",
+  "<leader>gh",
+  "<cmd>CodeDiff history<CR>",
+  { silent = true, desc = "Diff: repo history" }
+)
+map("n", "<leader>gb", function()
+  local branch = vim.fn.input("Compare against branch (PR-like): ", "main")
+  if branch ~= "" then
+    vim.cmd("CodeDiff " .. branch .. "...")
+  end
+end, { silent = true, desc = "Diff: PR-like vs branch (merge-base)" })
+-- Pick a branch from a list, then diff the working tree against it
+map("n", "<leader>gB", function()
+  require("fzf-lua").git_branches({
+    actions = {
+      ["default"] = function(selected)
+        if not selected[1] then
+          return
+        end
+        local branch = require("fzf-lua.utils").strip_ansi_coloring(selected[1])
+        branch = branch:gsub("^[%s%*]+", ""):match("^%S+"):gsub("^remotes/", "")
+        vim.cmd("CodeDiff " .. branch)
+      end,
+    },
+  })
+end, { silent = true, desc = "Diff: pick branch to compare" })
 
 -- Search
 map(
@@ -423,4 +498,12 @@ map(
   "<leader>ft",
   "<cmd>TodoFzfLua<cr>",
   { silent = true, desc = "Search TODO/FIXME comments" }
+)
+
+-- Copy all buffer paths with @ prefix for Claude Code
+map(
+  "n",
+  "<leader>cb",
+  utils.copy_buffer_paths,
+  { silent = true, desc = "Copy buffer paths with @ prefix" }
 )

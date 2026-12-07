@@ -42,6 +42,7 @@ args = ["-l", "-c", "tmux attach || tmux"]
 program = "/opt/homebrew/bin/fish"
 
 [window]
+padding = { x = 5, y = 0 }
 blur = true
 decorations = "Buttonless"
 dynamic_padding = false
@@ -50,3 +51,9 @@ option_as_alt = "OnlyLeft"
 # opacity = 0.90
 
 [terminal]
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001b[13;2u"
+# chars = "\u001b\r"

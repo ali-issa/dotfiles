@@ -28,6 +28,7 @@ return {
       end,
     },
     { "ibhagwan/fzf-lua", enabled = true },
+    { "towolf/vim-helm" }, -- Helm filetype detection
   },
 
   config = function()
@@ -36,6 +37,7 @@ return {
     local ensure_installed = {
       "lua_ls",
       "eslint",
+      "oxlint",
       "bashls",
       "clangd",
       "cssls",
@@ -55,14 +57,21 @@ return {
       "ts_ls",
       "intelephense",
       "rust_analyzer",
+      "helm_ls",
       "prismals",
       "solidity_ls_nomicfoundation",
+      "kotlin_lsp",
+      "elixirls",
+      "jdtls",
+      "lemminx",
     }
 
     require("mason").setup()
     require("mason-lspconfig").setup({
       ensure_installed = ensure_installed,
-      automatic_enable = true,
+      -- jdtls is driven per-buffer from ftplugin/java.lua via start_or_attach so
+      -- the workspace data dir is project-scoped; auto-enable would clobber it.
+      automatic_enable = { exclude = { "jdtls" } },
     })
 
     local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -219,9 +228,61 @@ return {
             "classList",
             "ngClass",
             ".*ClassName.*", -- Matches any prop with "Class" in the name
+            "base", -- Add this to match tv() base property
+            "variants", -- Add this to match tv() variants property
+          },
+          experimental = {
+            classRegex = {
+              "tv\\(([^)]*)\\)", -- Matches tv(...) calls
+              "\\[(['\"])[^'\"]*\\1\\]", -- Matches string arrays
+            },
           },
         },
       },
+    })
+
+    vim.lsp.config("ts_ls", {
+      capabilities = capabilities,
+      settings = {
+        typescript = {
+          watchOptions = {
+            excludeDirectories = { "docker/tmp" },
+          },
+        },
+      },
+    })
+
+    -- Only one of oxlint/eslint attaches: oxlint when an oxlint config exists, else eslint.
+    local oxlint_markers = { ".oxlintrc.json", ".oxlintrc.jsonc", "oxlint.config.ts" }
+
+    vim.lsp.config("oxlint", {
+      capabilities = capabilities,
+      root_dir = function(bufnr, on_dir)
+        local fname = vim.api.nvim_buf_get_name(bufnr)
+        local f = vim.fs.find(oxlint_markers, { upward = true, path = fname })[1]
+        if f then
+          on_dir(vim.fs.dirname(f))
+        end
+      end,
+    })
+
+    vim.lsp.config("eslint", {
+      capabilities = capabilities,
+      root_dir = function(bufnr, on_dir)
+        local fname = vim.api.nvim_buf_get_name(bufnr)
+        if vim.fs.find(oxlint_markers, { upward = true, path = fname })[1] then
+          return
+        end
+        local f = vim.fs.find({
+          "eslint.config.js", "eslint.config.mjs", "eslint.config.cjs",
+          "eslint.config.ts", "eslint.config.mts", "eslint.config.cts",
+          ".eslintrc", ".eslintrc.js", ".eslintrc.cjs",
+          ".eslintrc.json", ".eslintrc.yaml", ".eslintrc.yml",
+        }, { upward = true, path = fname })[1]
+        if f then
+          on_dir(vim.fs.dirname(f))
+        end
+      end,
     })
 
     vim.lsp.config("lua_ls", {
@@ -249,9 +310,63 @@ return {
       },
     })
 
+    vim.lsp.config("helm_ls", {
+      capabilities = capabilities,
+      settings = {
+        ["helm-ls"] = {
+          yamlls = {
+            enabled = true,
+            diagnosticsLimit = 0,
+            path = "yaml-language-server",
+          },
+        },
+      },
+    })
+
     vim.lsp.config("clangd", {
       capabilities = capabilities,
       filetypes = { "c", "cpp", "objc", "objcpp" },
+    })
+
+    vim.lsp.config("kotlin_lsp", {
+      capabilities = capabilities,
+      filetypes = { "kotlin" },
+      root_markers = {
+        "settings.gradle",
+        "settings.gradle.kts",
+        "build.gradle",
+        "build.gradle.kts",
+        "pom.xml",
+        "workspace.json",
+        ".git",
+      },
+    })
+
+    vim.lsp.config("lemminx", {
+      capabilities = capabilities,
+      filetypes = { "xml", "xsd", "xsl", "xslt", "svg" },
+      settings = {
+        xml = {
+          format = {
+            splitAttributes = "preserve",
+            maxLineWidth = 280,
+          },
+        },
+      },
+    })
+
+    vim.lsp.config("elixirls", {
+      capabilities = capabilities,
+      filetypes = { "elixir", "eelixir", "heex", "surface" },
+      root_markers = { "mix.exs", ".git" },
+      settings = {
+        elixirLS = {
+          dialyzerEnabled = true,
+          fetchDeps = false,
+          enableTestLenses = false,
+          suggestSpecs = true,
+        },
+      },
     })
 
     -- vim.lsp.config("harper_ls", {

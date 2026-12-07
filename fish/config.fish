@@ -1,6 +1,14 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/aliissa/.docker/bin"
+# End of Docker Desktop section.
+
 # ===== BASIC SETUP =====
 # Remove Fish greeting
 set -g fish_greeting
+
+# Claude
+set -gx CLAUDE_CODE_EFFORT_LEVEL ultracode
+set -gx CLAUDE_AUTOCOMPACT_PCT_OVERRIDE 40
 
 # Android SDK
 set -gx ANDROID_HOME ~/Library/Android/sdk
@@ -43,6 +51,12 @@ function oc --wraps opencode --description 'alias oc=opencode'
     opencode $argv
 end
 
+# ===== UTILITY FUNCTIONS =====
+function c --wraps claude --description 'alias c=claude'
+    claude agents --effort max $argv
+end
+
+
 # ===== PROGRAMMING LANGUAGES =====
 # Go configuration
 set -gx PATH $HOME/go/bin $PATH
@@ -51,16 +65,12 @@ set -gx AICHAT_CONFIG_DIR $HOME/.config/aichat
 # Python - pyenv (uncomment if needed)
 # pyenv init - | source
 
-# Java configuration
-if test -f ~/.config/fish/java_version
-    set java_version (cat ~/.config/fish/java_version)
-    if test "$java_version" = "17"
-        set -gx JAVA_HOME (command /usr/libexec/java_home -v 17)
-    else if test "$java_version" = "23"
-        set -gx JAVA_HOME (command /usr/libexec/java_home -v 23)
-    end
-    set -gx PATH $JAVA_HOME/bin $PATH
-end
+ # Java configuration
+# Default to SDKMAN's current candidate (managed via `sdk default java <version>` or
+# `ln -sfn` against ~/.sdkman/candidates/java/current). Per-session overrides live in
+# ~/.config/fish/functions/java-17.fish, java-23.fish, java-25.fish.
+set -gx JAVA_HOME ~/.sdkman/candidates/java/current
+fish_add_path -p $JAVA_HOME/bin
 
 # Bun JavaScript runtime
 set --export BUN_INSTALL "$HOME/.bun"
@@ -103,9 +113,19 @@ set -gx PATH $PATH /Users/aliissa/.cache/lm-studio/bin
 # Added by `rbenv init` on Sun Aug 24 16:32:54 PDT 2025
 status --is-interactive; and rbenv init - --no-rehash fish | source
 
-alias claude="/Users/aliissa/.claude/local/claude"
 
 fish_add_path -a "/Users/aliissa/.foundry/bin"
 
 # Added by Antigravity
 fish_add_path /Users/aliissa/.antigravity/antigravity/bin
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/aliissa/.local/bin" $PATH
+
+# ===== FLUTTER / DART =====
+# Manual SDK install at ~/development/flutter (bundles dartls + `dart format`).
+fish_add_path $HOME/development/flutter/bin
+
+# OpenBao
+set -gx BAO_ADDR https://secrets.netvark.cloud

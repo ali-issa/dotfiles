@@ -55,6 +55,7 @@ local options = {
 }
 
 vim.opt.shortmess:append("c")
+vim.opt.wildignore:append("docker/tmp/**")
 
 for k, v in pairs(options) do
   vim.opt[k] = v
