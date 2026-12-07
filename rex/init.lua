@@ -89,6 +89,22 @@ rex.bind("alt+h", "client.tab.previous") -- tmux: M-h previous-window
 rex.bind("alt+l", "client.tab.next")     -- tmux: M-l next-window
 rex.bind("alt+;", "pane.zoom")           -- tmux: M-; resize-pane -Z
 
+-- Migrated from Rex Settings → Shortcuts
+rex.bind("shift+cmd+l", "pane.split", { direction = "right" })
+rex.bind("shift+cmd+k", "pane.split", { direction = "up" })
+rex.bind("shift+cmd+j", "pane.split", { direction = "down" })
+rex.bind("shift+cmd+m", "client.toolbar.reveal")
+
+-- Unbind replaced default shortcuts
+rex.unbind("shift+cmd+right")
+rex.unbind("shift+cmd+up")
+rex.unbind("shift+cmd+down")
+rex.unbind("alt+cmd+left")
+rex.unbind("alt+cmd+right")
+rex.unbind("alt+cmd+up")
+rex.unbind("alt+cmd+down")
+rex.unbind("alt+cmd+t")
+
 -- Vim-aware Ctrl+h/j/k/l pane navigation (mirrors vim-tmux-navigator).
 -- Passes the key through when nvim/vim/fzf is focused; otherwise moves Rex focus.
 local function is_vim_pane(ctx)

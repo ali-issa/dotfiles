@@ -1,0 +1,173 @@
+[
+  {
+    "appearance": "dark",
+    "createdAt": 818288680.860772,
+    "id": "custom-D81B1D53-B5B7-416A-A8D8-CEED5A47340D",
+    "name": "LogicLore",
+    "palette": {
+      "ansi": [
+        {
+          "alpha": 1,
+          "blue": 0.2196078431372549,
+          "colorSpace": "srgb",
+          "green": 0.20392156862745098,
+          "red": 0.19607843137254902
+        },
+        {
+          "alpha": 1,
+          "blue": 0.42745098039215684,
+          "colorSpace": "srgb",
+          "green": 0.396078431372549,
+          "red": 0.9058823529411765
+        },
+        {
+          "alpha": 1,
+          "blue": 0.4470588235294118,
+          "colorSpace": "srgb",
+          "green": 0.6705882352941176,
+          "red": 0.4117647058823529
+        },
+        {
+          "alpha": 1,
+          "blue": 0.3803921568627451,
+          "colorSpace": "srgb",
+          "green": 0.6784313725490196,
+          "red": 0.7019607843137254
+        },
+        {
+          "alpha": 1,
+          "blue": 0.9607843137254902,
+          "colorSpace": "srgb",
+          "green": 0.6588235294117647,
+          "red": 0.33725490196078434
+        },
+        {
+          "alpha": 1,
+          "blue": 0.7372549019607844,
+          "colorSpace": "srgb",
+          "green": 0.49411764705882355,
+          "red": 0.788235294117647
+        },
+        {
+          "alpha": 1,
+          "blue": 0.7254901960784313,
+          "colorSpace": "srgb",
+          "green": 0.6705882352941176,
+          "red": 0.17647058823529413
+        },
+        {
+          "alpha": 1,
+          "blue": 0.7647058823529411,
+          "colorSpace": "srgb",
+          "green": 0.7450980392156863,
+          "red": 0.7333333333333333
+        },
+        {
+          "alpha": 1,
+          "blue": 0.34509803921568627,
+          "colorSpace": "srgb",
+          "green": 0.30980392156862746,
+          "red": 0.29411764705882354
+        },
+        {
+          "alpha": 1,
+          "blue": 0.615686274509804,
+          "colorSpace": "srgb",
+          "green": 0.592156862745098,
+          "red": 0.9490196078431372
+        },
+        {
+          "alpha": 1,
+          "blue": 0.5764705882352941,
+          "colorSpace": "srgb",
+          "green": 0.7725490196078432,
+          "red": 0.5490196078431373
+        },
+        {
+          "alpha": 1,
+          "blue": 0.5254901960784314,
+          "colorSpace": "srgb",
+          "green": 0.7764705882352941,
+          "red": 0.796078431372549
+        },
+        {
+          "alpha": 1,
+          "blue": 0.984313725490196,
+          "colorSpace": "srgb",
+          "green": 0.7764705882352941,
+          "red": 0.5529411764705883
+        },
+        {
+          "alpha": 1,
+          "blue": 0.8352941176470589,
+          "colorSpace": "srgb",
+          "green": 0.6509803921568628,
+          "red": 0.8705882352941177
+        },
+        {
+          "alpha": 1,
+          "blue": 0.8549019607843137,
+          "colorSpace": "srgb",
+          "green": 0.796078431372549,
+          "red": 0.28627450980392155
+        },
+        {
+          "alpha": 1,
+          "blue": 0.9098039215686274,
+          "colorSpace": "srgb",
+          "green": 0.8941176470588236,
+          "red": 0.8862745098039215
+        }
+      ],
+      "background": {
+        "alpha": 1,
+        "blue": 0.13725490196078433,
+        "colorSpace": "srgb",
+        "green": 0.12549019607843137,
+        "red": 0.12156862745098039
+      },
+      "cursor": {
+        "alpha": 1,
+        "blue": 0.9607843137254902,
+        "colorSpace": "srgb",
+        "green": 0.6588235294117647,
+        "red": 0.33725490196078434
+      },
+      "cursorText": {
+        "alpha": 1,
+        "blue": 0.13725490196078433,
+        "colorSpace": "srgb",
+        "green": 0.12549019607843137,
+        "red": 0.12156862745098039
+      },
+      "foreground": {
+        "alpha": 1,
+        "blue": 0.7647058823529411,
+        "colorSpace": "srgb",
+        "green": 0.7450980392156863,
+        "red": 0.7333333333333333
+      },
+      "paletteBase": {},
+      "paletteGenerate": true,
+      "paletteHarmonious": true,
+      "paletteOverrides": {},
+      "selectionBackground": {
+        "alpha": 1,
+        "blue": 0.5137254901960784,
+        "colorSpace": "srgb",
+        "green": 0.25882352941176473,
+        "red": 0.12941176470588237
+      },
+      "selectionForeground": {
+        "alpha": 1,
+        "blue": 0.7647058823529411,
+        "colorSpace": "srgb",
+        "green": 0.7450980392156863,
+        "red": 0.7333333333333333
+      }
+    },
+    "source": {
+      "manual": {}
+    }
+  }
+]
