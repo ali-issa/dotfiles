@@ -1,7 +1,5 @@
 return {
   "nvim-tree/nvim-tree.lua",
-  -- dependencies = "nvim-tree/nvim-web-devicons",
-
   opts = {
     -- Re-root + refresh the tree when cwd changes (e.g. Enter in
     -- `FzfLua git_worktrees`, which runs `:cd` into the selected worktree).
@@ -9,7 +7,7 @@ return {
     view = {
       side = "left",
       width = function()
-        return math.floor(vim.o.columns * 0.3)
+        return math.floor(vim.o.columns * 0.25)
       end,
       float = {
         enable = false,
@@ -26,16 +24,18 @@ return {
     },
     update_focused_file = {
       enable = true,
-      update_cwd = false,
-      ignore_list = {},
+      update_root = {
+        enable = false,
+        ignore_list = {},
+      },
     },
     trash = {
       cmd = "trash",
     },
     renderer = {
-      highlight_git = true,
+      highlight_git = "name",
       group_empty = false,
-      root_folder_modifier = ":t",
+      root_folder_label = ":t",
       indent_width = 1,
       indent_markers = {
         enable = true,
@@ -55,8 +55,6 @@ return {
         },
         glyphs = {
           default = "",
-          -- default = "",
-          -- symlink = "",
           symlink = "",
           git = {
             unstaged = "",
@@ -78,8 +76,4 @@ return {
       },
     },
   },
-  config = function(_, opts)
-    local nvimtree = require("nvim-tree")
-    nvimtree.setup(opts)
-  end,
 }

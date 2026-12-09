@@ -1,11 +1,11 @@
 return {
-  "norcalli/nvim-colorizer.lua",
-  event = "VeryLazy",
-  config = function()
-    require("colorizer").setup({
-      "*", -- Highlight all files, but customize some others.
-      css = { rgb_fn = true }, -- Enable parsing rgb(...) functions in css.
+  "catgoose/nvim-colorizer.lua",
+  event = "BufReadPre",
+  opts = {
+    filetypes = {
+      "*",
+      css = { rgb_fn = true },
       html = { names = false },
-    })
-  end,
+    },
+  },
 }

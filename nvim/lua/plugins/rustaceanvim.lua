@@ -1,23 +1,21 @@
 return {
   "mrcjkb/rustaceanvim",
-  version = "^6", -- Recommended
-  lazy = false, -- This plugin is already lazy
+  version = "^9",
+  lazy = false, -- This plugin handles its own lazy-loading
   dependencies = {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
   },
   config = function()
-    -- Use $MASON environment variable for the installation path
-    local extension_path = vim.env.MASON .. "/packages/codelldb/extension/"
+    local mason_root = vim.env.MASON or (vim.fn.stdpath("data") .. "/mason")
+    local extension_path = mason_root .. "/packages/codelldb/extension/"
     local codelldb_path = extension_path .. "adapter/codelldb"
     local liblldb_path = extension_path .. "lldb/lib/liblldb.dylib"
-    -- If you are on Linux, replace the line above with:
-    -- local liblldb_path = extension_path .. "lldb/lib/liblldb.so"
 
     local cfg = require("rustaceanvim.config")
 
     vim.g.rustaceanvim = {
       server = {
-        settings = {
+        default_settings = {
           ["rust-analyzer"] = {
             cargo = {
               allFeatures = true,
@@ -27,32 +25,15 @@ return {
               },
             },
             procMacro = {
-              enable = true, -- Important for macro completion
+              enable = true,
             },
-            checkOnSave = {
+            checkOnSave = true,
+            check = {
               command = "clippy",
-              extraArgs = { "--all-targets" }, -- Include tests
+              extraArgs = { "--all-targets" },
             },
           },
         },
-        cmd = function()
-          local mason_registry = require("mason-registry")
-          if mason_registry.is_installed("rust-analyzer") then
-            -- This may need to be tweaked depending on the operating system.
-            local ra = mason_registry.get_package("rust-analyzer")
-            local ra_filename = ra:get_receipt()
-              :get().links.bin["rust-analyzer"]
-            return {
-              ("%s/%s"):format(
-                ra:get_installed_version(),
-                ra_filename or "rust-analyzer"
-              ),
-            }
-          else
-            -- global installation
-            return { "rust-analyzer" }
-          end
-        end,
       },
       dap = {
         adapter = cfg.get_codelldb_adapter(codelldb_path, liblldb_path),

@@ -12,7 +12,7 @@ end
 local mason_root = vim.fn.stdpath("data") .. "/mason/packages/"
 local function mason_pkg_path(name)
   local path = mason_root .. name
-  if (vim.uv or vim.loop).fs_stat(path) then return path end
+  if vim.uv.fs_stat(path) then return path end
 end
 
 local jdtls_dir = mason_pkg_path("jdtls")
@@ -32,7 +32,7 @@ local function find_jdk(major)
   local matches = vim.fn.glob(java_candidates .. "/*-" .. major .. "*", false, true)
   table.sort(matches)
   local match = matches[#matches] -- newest patch version
-  return match and ((vim.uv or vim.loop).fs_realpath(match) or match) or nil
+  return match and (vim.uv.fs_realpath(match) or match) or nil
 end
 
 local jdk25 = find_jdk("25")
@@ -101,8 +101,8 @@ if ok_spring then
   end
 end
 
-local ok_cmp, cmp_lsp = pcall(require, "cmp_nvim_lsp")
-local capabilities = ok_cmp and cmp_lsp.default_capabilities()
+local ok_blink, blink = pcall(require, "blink.cmp")
+local capabilities = ok_blink and blink.get_lsp_capabilities()
   or vim.lsp.protocol.make_client_capabilities()
 capabilities.workspace = capabilities.workspace or {}
 capabilities.workspace.configuration = true

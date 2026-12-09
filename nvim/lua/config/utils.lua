@@ -1,5 +1,46 @@
 local M = {}
 
+--- Delete a buffer without closing any windows displaying it (replaces bufdelete.nvim).
+---@param bufnr? integer Buffer number (0 or nil for current buffer)
+---@param force? boolean Force deletion even if modified
+function M.bufdelete(bufnr, force)
+  bufnr = (not bufnr or bufnr == 0) and vim.api.nvim_get_current_buf() or bufnr
+  if not vim.api.nvim_buf_is_valid(bufnr) then
+    return
+  end
+
+  if not force and vim.bo[bufnr].modified then
+    vim.notify("No write since last change (use :Bdelete! to force)", vim.log.levels.WARN)
+    return
+  end
+
+  local wins = vim.fn.win_findbuf(bufnr)
+  local listed = vim.tbl_filter(function(b)
+    return b ~= bufnr and vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted
+  end, vim.api.nvim_list_bufs())
+
+  local alt = vim.fn.bufnr("#")
+  local target
+  if alt > 0 and alt ~= bufnr and vim.api.nvim_buf_is_valid(alt) and vim.bo[alt].buflisted then
+    target = alt
+  elseif #listed > 0 then
+    target = listed[#listed]
+  end
+
+  for _, win in ipairs(wins) do
+    if vim.api.nvim_win_is_valid(win) then
+      if not target then
+        target = vim.api.nvim_create_buf(true, false)
+      end
+      vim.api.nvim_win_set_buf(win, target)
+    end
+  end
+
+  if vim.api.nvim_buf_is_valid(bufnr) then
+    pcall(vim.api.nvim_buf_delete, bufnr, { force = force or false })
+  end
+end
+
 --- Collect diagnostics to quickfix list by severity
 ---@param severity? vim.diagnostic.Severity
 function M.collect_diagnostics(severity)
@@ -8,15 +49,13 @@ end
 
 --- Open all git dirty/changed files as buffers
 function M.open_git_dirty_files()
-  local handle = io.popen("git status --porcelain 2>/dev/null")
-  if not handle then
+  local obj = vim.system({ "git", "status", "--porcelain" }, { text = true }):wait()
+  if obj.code ~= 0 then
     vim.notify("Failed to run git status", vim.log.levels.ERROR)
     return
   end
 
-  local result = handle:read("*a")
-  handle:close()
-
+  local result = obj.stdout or ""
   if result == "" then
     vim.notify("No git changes found", vim.log.levels.INFO)
     return
@@ -27,12 +66,8 @@ function M.open_git_dirty_files()
   local opened_bufs = {}
 
   for line in result:gmatch("[^\n]+") do
-    -- Git status format: XY filename (XY = 2 char status)
     local status = line:sub(1, 2)
-    local file = line:sub(4)
-
-    -- Remove quotes if present (git quotes filenames with spaces)
-    file = file:gsub('^"(.*)"$', "%1")
+    local file = line:sub(4):gsub('^"(.*)"$', "%1")
 
     -- Skip deleted files (D in either position)
     if not status:match("D") and vim.fn.filereadable(file) == 1 then

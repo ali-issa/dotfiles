@@ -34,10 +34,6 @@ return {
       },
       formatters = {
         -- palantir-java-format native binary, installed to ~/.local/bin/.
-        -- The --palantir flag selects 4-space indent / Palantir style — matches
-        -- the Spotless `palantirJavaFormat()` config in the Fleet project.
-        -- Mason doesn't ship this package; binary downloaded from Maven Central:
-        --   com.palantir.javaformat:palantir-java-format-native:nativeImage-macos_aarch64
         palantir_java_format = {
           command = "palantir-java-format",
           args = { "--palantir", "-" },
@@ -45,7 +41,7 @@ return {
         },
       },
       format_on_save = {
-        lsp_fallback = true,
+        lsp_format = "fallback",
         async = false,
         timeout_ms = 3000,
       },
@@ -53,7 +49,7 @@ return {
 
     vim.keymap.set({ "n", "v" }, "<leader>fm", function()
       conform.format({
-        lsp_fallback = true,
+        lsp_format = "fallback",
         async = false,
         timeout_ms = 3000,
       })
