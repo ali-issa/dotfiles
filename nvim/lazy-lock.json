@@ -7,6 +7,7 @@
   "flutter-tools.nvim": { "branch": "main", "commit": "0ff50ae646599788c71779ffa47ce46350a35724" },
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
   "fzf-lua": { "branch": "main", "commit": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf" },
+  "gitsigns.nvim": { "branch": "main", "commit": "c932f605baf74156ecfd2f6de4e498cdb815e310" },
   "indent-blankline.nvim": { "branch": "master", "commit": "241f445e6b6e71880a5c535d450e36d9e85c9f61" },
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
   "lazydev.nvim": { "branch": "main", "commit": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d" },

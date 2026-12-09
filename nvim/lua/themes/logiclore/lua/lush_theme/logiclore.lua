@@ -108,7 +108,6 @@ local theme = lush(function(injected_functions)
     -- WildMenu       { }, -- Current match in 'wildmenu' completion
     -- WinBar         { }, -- Window bar of current window
     -- WinBarNC       { }, -- Window bar of not-current windows
-    --
 
     StatusLineMode({ fg = palette.bg1, bg = palette.light_grey, bold = true }),
     StatusLineModeDiv({ fg = palette.grey, bg = "NONE" }),
@@ -143,6 +142,18 @@ local theme = lush(function(injected_functions)
     NvimTreeFolderIcon({ fg = palette.grey }),
     NvimTreeFileIcon({ fg = palette.light_grey }),
     NvimTreeIndentMarker(IndentLines),
+
+    -- GitSigns
+    GitSignsAdd({ fg = palette.green, bg = "NONE" }),
+    GitSignsChange({ fg = palette.dirty, bg = "NONE" }),
+    GitSignsDelete({ fg = palette.red, bg = "NONE" }),
+    GitSignsChangedelete({ fg = palette.orange, bg = "NONE" }),
+    GitSignsTopdelete({ fg = palette.red, bg = "NONE" }),
+    GitSignsUntracked({ fg = palette.light_grey, bg = "NONE" }),
+    GitSignsCurrentLineBlame({ fg = palette.light_grey, bg = "NONE" }),
+    GitSignsAddInline({ bg = palette.green.mix(palette.bg1, 80) }),
+    GitSignsChangeInline({ bg = palette.dirty.mix(palette.bg1, 80) }),
+    GitSignsDeleteInline({ bg = palette.red.mix(palette.bg1, 80) }),
 
     -- cmp
     CmpItemMenu({ bg = "NONE", fg = palette.fg }),
