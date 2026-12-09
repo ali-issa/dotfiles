@@ -85,7 +85,7 @@ if jtest then
     ["jacocoagent.jar"] = true,
   }
   for _, jar in ipairs(vim.split(vim.fn.glob(jtest .. "/extension/server/*.jar", true), "\n")) do
-    if jar ~= "" and not excluded[vim.fn.fnamemodify(jar, ":t")] then
+    if jar ~= "" and not excluded[vim.fn.fnamemodify(jar, ":t")] and not vim.fn.fnamemodify(jar, ":t"):match("^org%.objectweb%.asm") then
       table.insert(bundles, jar)
     end
   end
@@ -115,8 +115,8 @@ local config = {
     "-Declipse.application=org.eclipse.jdt.ls.core.id1",
     "-Dosgi.bundles.defaultStartLevel=4",
     "-Declipse.product=org.eclipse.jdt.ls.core.product",
-    "-Dlog.protocol=true",
-    "-Dlog.level=ALL",
+    "-Dlog.protocol=false",
+    "-Dlog.level=WARN",
     "-Xmx4G",
     "-Djava.import.generatesMetadataFilesAtProjectRoot=false",
     "--add-modules=ALL-SYSTEM",

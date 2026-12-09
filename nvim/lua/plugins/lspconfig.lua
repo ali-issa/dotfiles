@@ -48,6 +48,34 @@ return {
       "lemminx",
     }
 
+    -- Fast-path empty publishDiagnostics for unopened/clean files (avoids O(N^2)
+    -- vim.fn.bufexists() scans when servers like jdtls/spring-boot flush the workspace).
+    local known_diag_uris = {}
+    for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_valid(bufnr) and vim.api.nvim_buf_get_name(bufnr) ~= "" then
+        known_diag_uris[vim.uri_from_bufnr(bufnr)] = true
+      end
+    end
+    vim.api.nvim_create_autocmd({ "BufAdd", "BufReadPost", "BufNewFile" }, {
+      group = vim.api.nvim_create_augroup("UserLspDiagFastPath", { clear = true }),
+      callback = function(ev)
+        if vim.api.nvim_buf_get_name(ev.buf) ~= "" then
+          known_diag_uris[vim.uri_from_bufnr(ev.buf)] = true
+        end
+      end,
+    })
+    local default_publish_diagnostics = vim.lsp.diagnostic.on_publish_diagnostics
+    vim.lsp.handlers["textDocument/publishDiagnostics"] = function(err, params, ctx, config)
+      if params and params.uri then
+        if params.diagnostics and #params.diagnostics > 0 then
+          known_diag_uris[params.uri] = true
+        elseif not known_diag_uris[params.uri] then
+          return
+        end
+      end
+      return default_publish_diagnostics(err, params, ctx, config)
+    end
+
     -- Apply blink.cmp capabilities to all LSP servers by default
     vim.lsp.config("*", {
       capabilities = require("blink.cmp").get_lsp_capabilities(),
