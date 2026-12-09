@@ -457,7 +457,7 @@ bind_prefix("b",       "open_notebook")
 -- SESSION / WINDOW / REPO SWITCHERS (tmux: S, C-e, f, r)
 -- =============================================================================
 
-bind_prefix("s",       "session.switch")   -- tmux: s choose-session
+bind_prefix("k",       "session.switch")   -- switch session (was tmux: s choose-session)
 bind_prefix("shift+s", "session.new")      -- tmux: S new session
 bind_prefix("n",       "session.next")     -- next session
 bind_prefix("p",       "session.previous") -- previous session
