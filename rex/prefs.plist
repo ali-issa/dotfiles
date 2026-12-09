@@ -12,16 +12,22 @@
 	<string>priority</string>
 	<key>Workspace.activityGroupingResetToPriority</key>
 	<true/>
+	<key>Workspace.animationStyle</key>
+	<string>snappy</string>
 	<key>Workspace.appIcon</key>
 	<string>shell</string>
 	<key>Workspace.appIconVisibility</key>
 	<string>dockOnly</string>
+	<key>Workspace.appearance</key>
+	<string>system</string>
 	<key>Workspace.cursorShader</key>
 	<string>comet</string>
 	<key>Workspace.cursorShadersEnabled</key>
 	<false/>
 	<key>Workspace.darkThemeID</key>
 	<string>custom-D81B1D53-B5B7-416A-A8D8-CEED5A47340D</string>
+	<key>Workspace.focusFollowsMouse</key>
+	<false/>
 	<key>Workspace.inactivePaneContentOpacity</key>
 	<real>0.7</real>
 	<key>Workspace.inactivePaneFadeMode</key>
@@ -35,11 +41,13 @@
 	<key>Workspace.paneDensity</key>
 	<string>comfortable</string>
 	<key>Workspace.paneHeaderVisibility</key>
-	<string>always</string>
+	<string>onHover</string>
 	<key>Workspace.showsActivePaneBorder</key>
 	<false/>
+	<key>Workspace.showsKeySequenceHints</key>
+	<false/>
 	<key>Workspace.showsPaneHeaders</key>
-	<true/>
+	<false/>
 	<key>Workspace.sidebarCollapsed</key>
 	<false/>
 	<key>Workspace.sidebarPosition</key>
@@ -52,6 +60,8 @@
 	<string>off</string>
 	<key>Workspace.tabStyle</key>
 	<string>horizontal</string>
+	<key>Workspace.terminalCellHeightPercent</key>
+	<real>0.0</real>
 	<key>Workspace.terminalCopyOnSelect</key>
 	<true/>
 	<key>Workspace.terminalCursorStyle</key>
@@ -61,9 +71,9 @@
 	<key>Workspace.terminalFontName</key>
 	<string>Berkeley Mono</string>
 	<key>Workspace.terminalFontPointSize</key>
-	<real>14.5</real>
+	<real>16.5</real>
 	<key>Workspace.terminalFontSmoothing</key>
-	<true/>
+	<false/>
 	<key>Workspace.terminalImproveTextContrast</key>
 	<false/>
 	<key>Workspace.terminalPaddingColor</key>

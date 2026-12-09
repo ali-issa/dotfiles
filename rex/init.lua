@@ -277,6 +277,30 @@ bind_prefix(",",       "client.tab.rename")     -- tmux: , rename-window
 bind_prefix("shift+4", "session.rename")        -- tmux: $ rename-session
 bind_prefix("m",       "pane.minimize_floating") -- equivalent to Cmd+Alt+M
 
+local TOOLBAR_STATE_FILE = "/tmp/rex-toolbar-mode"
+rex.action{
+  name = "toggle_toolbar",
+  title = "Toggle Toolbar (Show / Hide)",
+  category = "UI",
+  run = function()
+    local cur = nil
+    local f = io.open(TOOLBAR_STATE_FILE, "r")
+    if f then
+      cur = f:read("*l")
+      f:close()
+    end
+    local next_mode = (cur == "hidden") and "always_show" or "hidden"
+    local w = io.open(TOOLBAR_STATE_FILE, "w")
+    if w then
+      w:write(next_mode)
+      w:close()
+    end
+    rex.client.queue("client.setting.interface.toolbar.auto_hide_toolbar", { value = next_mode })
+  end,
+}
+
+bind_prefix("h", "toggle_toolbar")
+
 -- Jump to tab 1..9
 for i = 1, 9 do
   bind_prefix(tostring(i), "client.tab.goto", { index = i })
